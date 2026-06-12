@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gulberg Toy Puzzle - DIY Maker Edition</title>
+  
+  <!-- Tailwind CSS CDN for instant single-file responsiveness and styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Beautiful Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons via CDN for standard beautiful icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Global Ad Network Script Integration -->
+  <script src="https://pl29689616.effectivecpmnetwork.com/ab/6a/91/ab6a914f8ec967006500077ca1af1722.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .font-handwritten {
+      font-family: 'Patrick Hand', cursive;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    
+    /* Green craft cutting mat background with realistic imperial grid patterns */
+    .cutting-mat {
+      background-color: #0d4432;
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Custom Corrugated cardboard/wooden panel texturing */
+    .corrugated-vertical {
+      background-image: linear-gradient(90deg, rgba(139, 115, 85, 0.08) 50%, transparent 50%);
+      background-size: 8px 100%;
+    }
+
+    /* Drag cursors for table accessory items */
+    .draggable-tool {
+      cursor: grab;
+    }
+    .draggable-tool:active {
+      cursor: grabbing;
+    }
+
+    /* Custom animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Clean transition styles for gorgeous smooth resize */
+    #gulberg-phone, #game-screen-container {
+      transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+                  height 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+                  max-width 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+                  max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+                  background 0.35s ease,
+                  padding 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    /* FALLBACK SANDBOX GRAPHIC CONSOLE FULLSCREEN ACTIVE STYLE */
+    #gulberg-phone.fullscreen-active {
+      width: 90vw !important;
+      max-width: 460px !important;
+      height: 94vh !important;
+      max-height: 760px !important;
+      border-radius: 32px !important;
+      padding: 1.25rem !important;
+      background: linear-gradient(to bottom, #edd5b8, #caaa85) !important;
+    }
+    #game-screen-container.fullscreen-active {
+      height: calc(94vh - 200px) !important;
+      max-height: 500px !important;
+      /* Constrain width proportionally (39:50 ratio => 0.78) to keep image aspect ratio authentic */
+      width: calc((94vh - 200px) * 0.78) !important;
+      max-width: 390px !important;
+    }
+
+    /* NATIVE BROWSERS FULLSCREEN ENGINE SPECIFICATIONS */
+    #gulberg-phone:fullscreen {
+      width: 100vw !important;
+      height: 100vh !important;
+      max-width: 100vw !important;
+      max-height: 100vh !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      padding: 2.5rem 1rem !important;
+      border-radius: 0px !important;
+      background: linear-gradient(to bottom, #edd5b8, #caaa85) !important;
+    }
+    #gulberg-phone:fullscreen #game-screen-container {
+      height: 64vh !important;
+      max-height: 520px !important;
+      /* Constrain width proportionally (39:50 ratio => 0.78) to keep image aspect ratio authentic */
+      width: calc(64vh * 0.78) !important;
+      max-width: 405px !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full relative overflow-x-hidden py-10 px-3 sm:px-6 md:p-8 flex flex-col items-center justify-center select-none cutting-mat gap-6">
+
+  <!-- TOP SPONSORED ADS: 728x90 HEADER BANNER -->
+  <div class="w-full max-w-4xl mx-auto mt-2 mb-4 relative z-20 flex flex-col items-center gap-1.5 select-none shrink-0">
+    <div class="inline-flex items-center gap-1.5 px-3 py-0.5 bg-emerald-950/40 border border-emerald-900/30 rounded-full font-mono text-[9px] text-emerald-200 tracking-widest uppercase shadow-xs">
+      ✦ Maker's Board Sponsored Ads ✦
+    </div>
+    <div class="w-full bg-[#fdfaf2] border-3 border-amber-900/40 p-2 rounded-2xl shadow-lg relative overflow-hidden flex justify-center items-center">
+      <!-- Cardboard dashed inlays -->
+      <div class="absolute inset-1 border border-dashed border-amber-900/10 rounded-[10px] pointer-events-none"></div>
+      <div class="overflow-x-auto overflow-y-hidden max-w-full flex justify-center py-1">
+        <div class="min-w-[728px] h-[90px] flex justify-center items-center">
+          <script>
+            atOptions = {
+              'key' : 'fc650ca0a1991207388f02be7963dc89',
+              'format' : 'iframe',
+              'height' : 90,
+              'width' : 728,
+              'params' : {}
+            };
+          </script>
+          <script src="https://www.highperformanceformat.com/fc650ca0a1991207388f02be7963dc89/invoke.js"></script>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Centimeter / Inch scale indicators engraved inside mat margins -->
+  <div class="absolute top-4 left-6 right-6 hidden md:flex justify-between text-[11px] text-white/30 font-mono tracking-widest pointer-events-none select-none">
+    <span>| 0 cm</span>
+    <span>| 10 cm</span>
+    <span>| 20 cm</span>
+    <span>| 30 cm</span>
+    <span>| 40 cm</span>
+    <span>| 50 cm</span>
+    <span>| 60 cm</span>
+    <span>| 70 cm</span>
+    <span>| 80 cm</span>
+    <span>| 90 cm</span>
+    <span>| 100 cm |</span>
+  </div>
+
+  <!-- Matte Outer Boundary Border Frame -->
+  <div class="absolute inset-4 border-2 border-white/10 rounded-[30px] pointer-events-none z-0"></div>
+
+  <!-- ==================================================== -->
+  <!-- TABLE ACCESSORIES: DRAGGABLE CRAFT TOOLS             -->
+  <!-- ==================================================== -->
+  
+  <div id="desk-pencil" class="hidden lg:flex absolute right-16 top-32 w-10 h-44 draggable-tool flex-col items-center z-10 hover:rotate-6 transition-all duration-150" title="Drag my wooden tip!">
+    <div class="w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-b-[20px] border-b-[#fcdbb5] relative">
+      <div class="absolute top-[14px] left-[-3px] w-1.5 h-1.5 rounded-full bg-stone-900"></div>
+    </div>
+    <div class="w-5 h-28 bg-yellow-400 border-x border-yellow-500 relative flex justify-center">
+      <div class="w-[1.5px] h-full bg-yellow-550/50 absolute left-2"></div>
+      <div class="w-[1.5px] h-full bg-yellow-200/50 absolute right-2"></div>
+    </div>
+    <div class="w-5 h-3 bg-stone-350 border-y border-stone-400"></div>
+    <div class="w-5 h-6 bg-pink-300 rounded-b-md shadow-md"></div>
+    <span class="text-[8px] text-stone-600 font-mono -rotate-90 origin-center mt-[-46px] select-none pointer-events-none font-bold uppercase tracking-tight">HB 2</span>
+  </div>
+
+  <div id="desk-scissors" class="hidden md:flex absolute left-14 bottom-20 w-24 h-24 draggable-tool select-none z-10 hover:scale-105 transition-all" title="Snip edges!">
+    <div class="relative w-full h-full">
+      <div class="absolute left-0 bottom-0 w-12 h-12 rounded-full border-[3px] border-emerald-600 bg-emerald-100/30 flex items-center justify-center"></div>
+      <div class="absolute left-6 bottom-5 w-12 h-12 rounded-full border-[3px] border-emerald-500 bg-emerald-100/30 flex items-center justify-center"></div>
+      <div class="absolute left-9 bottom-9 w-3 h-16 bg-gradient-to-t from-stone-300 to-stone-400 border border-stone-500 rounded-sm origin-bottom-left rotate-45"></div>
+      <div class="absolute left-11 bottom-11 w-3 h-16 bg-gradient-to-t from-stone-400 to-stone-500 border border-stone-500 rounded-sm origin-bottom-left rotate-[35deg]"></div>
+      <div class="absolute left-[41px] bottom-[41px] w-2 h-2 rounded-full bg-yellow-600 border border-yellow-800"></div>
+    </div>
+  </div>
+
+  <div id="desk-mug" class="hidden md:flex absolute right-16 bottom-24 w-28 h-28 draggable-tool flex-col items-center select-none z-10 hover:scale-[1.02] transition-transform" title="Cozy Warm Tea">
+    <div class="absolute -bottom-1 w-20 h-5 bg-stone-900/40 blur-sm rounded-full"></div>
+    <div class="relative w-20 h-20 bg-[#eae3d9] border border-[#caa885] rounded-b-2xl shadow-md flex flex-col items-center">
+      <div class="absolute top-0 left-0 right-0 h-3 bg-amber-950 rounded-t-lg border-b border-amber-900 overflow-hidden flex justify-center items-center">
+        <span class="text-white/20 text-[8px] font-mono select-none">STEAM</span>
+      </div>
+      <div class="absolute bottom-5 w-full h-8 bg-orange-100/90 border-y border-amber-600/30 corrugated-vertical flex items-center justify-center">
+        <span class="text-[10px] font-mono font-bold text-amber-900 select-none tracking-tighter">STUDIO</span>
+      </div>
+      <div class="absolute -left-4 top-5 w-4 h-10 rounded-l-full border-2 border-r-0 border-[#caa885] bg-[#eae3d9]"></div>
+    </div>
+  </div>
+
+  <div id="desk-ruler" class="hidden lg:flex absolute left-12 top-40 w-12 h-96 bg-gradient-to-r from-stone-200 to-stone-400 border-x-2 border-stone-500 rounded shadow-lg flex-col justify-between items-center py-4 select-none draggable-tool z-10 transition-transform hover:scale-[1.01]" title="Align blocks">
+    <div class="text-[10px] font-mono text-stone-700 font-extrabold rotate-90 my-2 tracking-widest whitespace-nowrap">
+      CRAFT RULER
+    </div>
+    <div class="w-full flex flex-col items-end px-1 gap-1">
+      <div class="h-0.5 bg-stone-700 w-8"></div>
+      <div class="h-[1px] bg-stone-600 w-5"></div>
+      <div class="h-[1px] bg-stone-600 w-4"></div>
+      <div class="h-[1px] bg-stone-600 w-5"></div>
+      <div class="h-[1px] bg-stone-600 w-4"></div>
+      <div class="h-0.5 bg-stone-700 w-7"></div>
+      <div class="h-[1px] bg-stone-600 w-5"></div>
+      <div class="h-[1px] bg-stone-600 w-4"></div>
+      <div class="h-0.5 bg-stone-700 w-8"></div>
+    </div>
+    <div class="w-6 h-6 rounded-full border border-stone-500 bg-stone-300 flex items-center justify-center text-[9px] text-stone-600 font-mono font-bold">O</div>
+  </div>
+
+  <!-- ==================================================== -->
+  <!-- CENTRAL MAIN CRAFT WORKBENCH AREA                    -->
+  <!-- ==================================================== -->
+  <div class="w-full max-w-6xl bg-[#fcf5eb] border-4 border-[#ad8964] rounded-[40px] shadow-2xl p-4 sm:p-6 lg:p-8 flex flex-col lg:flex-row gap-6 lg:gap-10 items-center justify-center relative z-10">
+    
+    <!-- Background watermarks -->
+    <div class="absolute top-12 left-16 w-32 h-32 rounded-full border-2 border-dashed border-amber-900/5 select-none pointer-events-none"></div>
+    <div class="absolute bottom-16 right-32 w-20 h-20 rounded-full border border-amber-900/5 select-none pointer-events-none"></div>
+    <div class="absolute inset-2 border-2 border-dashed border-amber-900/10 rounded-[32px] pointer-events-none"></div>
+
+    <!-- ==================================================== -->
+    <!-- LEFT COMPONENT: GULBERG PHONE CARD (ENLARGED LAYOUT) -->
+    <!-- ==================================================== -->
+    <div class="flex flex-col items-center gap-3 relative">
+      
+      <!-- Premium drop-shadow sheet background -->
+      <div id="phone-shadow" class="absolute top-4 left-4 w-[340px] xs:w-[440px] h-[750px] bg-amber-950/15 rounded-[44px] blur-md pointer-events-none hidden sm:block"></div>
+
+      <!-- MAIN ENLARGED TELEPHONE GRID FRAME -->
+      <div id="gulberg-phone" class="relative w-[340px] xs:w-[440px] h-[750px] bg-gradient-to-b from-[#eacfad] to-[#caaa85] border-4 border-[#ae8c65] rounded-[44px] p-5 shadow-2xl flex flex-col justify-between items-center select-none overflow-hidden transition-all duration-300 hover:shadow-[0_20px_40px_rgba(139,115,85,0.3)]">
+        
+        <!-- Elegant wooden inlay border line -->
+        <div class="absolute inset-2 border border-[#caa885]/60 rounded-[38px] pointer-events-none"></div>
+
+        <!-- Skin / Stickers Packs styles overlay -->
+        <div id="skin-doodles" class="absolute inset-0 pointer-events-none select-none z-0">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- UPPER BAR: Dynamic branding name label & hardware icons -->
+        <div class="w-full flex flex-col items-center gap-2 mt-1 relative z-10">
+          <div class="flex gap-3 items-center">
+            <div class="w-4 h-4 rounded-full bg-stone-880 border-2 border-[#b8956f] flex items-center justify-center shadow-inner">
+              <div class="w-1.5 h-1.5 rounded-full bg-blue-500 opacity-90 animate-pulse"></div>
+            </div>
+            <div class="w-20 h-2 rounded-full bg-stone-850 border border-[#ae8c65] shadow-inner"></div>
+          </div>
+
+          <!-- Handwritten personalization sticker nameplate -->
+          <div class="relative mt-2 bg-[#fdfbf7] border-2 border-dashed border-amber-800/40 px-3 py-1 rounded-md rotate-1 flex items-center shadow-sm">
+            <span class="text-xs font-mono font-semibold text-amber-900 mr-2 select-none">Studio:</span>
+            <input id="playerName" type="text" value="Craft Kid" class="bg-transparent border-none text-center font-bold text-xs text-amber-950 font-handwritten focus:outline-none w-28 select-text" placeholder="Your Name" />
+            <span class="text-[10px] text-amber-900/60 ml-1">✎</span>
+          </div>
+        </div>
+
+        <!-- ENLARGED GAME DISPLAY SCREEN (Upgraded to w-[390px] h-[500px]) -->
+        <div id="game-screen-container" class="relative w-[300px] xs:w-[390px] h-[500px] bg-stone-900 rounded-lg border-3 border-[#a5815a] p-px shadow-inner overflow-hidden my-3">
+          
+          <!-- Slider block container target -->
+          <div id="game-stage" class="relative w-full h-full overflow-hidden bg-stone-950">
+            <!-- Dynamic wooden block grid pieces are rendered here -->
+          </div>
+
+          <!-- Solved graphic view modal banner -->
+          <div id="solved-overlay" class="absolute inset-0 z-30 pointer-events-none rounded border-2 border-emerald-500 shadow-xl transition-all duration-300 opacity-0 scale-95">
+            <div class="absolute inset-0 bg-emerald-600/10 flex items-center justify-center">
+              <span class="text-emerald-850 bg-[#eefdf5]/95 font-handwritten font-extrabold px-4 py-1.5 rounded-full border border-emerald-500 text-lg shadow-md tracking-wider animate-pulse uppercase">
+                ✦ CRAFT COMPLETED ✦
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- LOWER PANEL: Hardware controller panel & Home menu buttons -->
+        <div class="w-full flex flex-col items-center gap-1.5 mb-1 relative z-10">
+          <div class="w-full flex items-center justify-between px-6 pt-1">
+            
+            <!-- 1. Reset / Return puzzle button -->
+            <button id="resetOptionBtn" class="p-2 rounded-full hover:bg-stone-800/10 text-amber-900 active:scale-95 transition-all" title="Restart slider">
+              <i data-lucide="rotate-ccw" class="w-4.5 h-4.5"></i>
+            </button>
+
+            <!-- 2. Primary physical wooden toggle playbutton -->
+            <button id="homeBtn" class="w-12 h-12 rounded-full bg-gradient-to-b from-[#caaa85] to-[#ae8c65] border-[3px] border-dashed border-[#8c673d] flex items-center justify-center shadow-md active:scale-90 active:shadow-inner hover:bg-[#caaa85]/90 transition-all" title="Assemble new board">
+              <div class="w-5 h-5 rounded-full border-2 border-amber-950/20"></div>
+            </button>
+
+            <!-- 3. Integrated Full Screen Action Controller (Meets user prompt precisely) -->
+            <button id="fullScreenToggleBtn" class="p-2 bg-white/80 hover:bg-white text-amber-950 hover:text-amber-900 shadow-md border border-amber-900/15 rounded-full active:scale-90 transition-all" title="Toggle Fullscreen Focus">
+              <i data-lucide="maximize-2" class="w-4.5 h-4.5 text-amber-950" id="fs-icon"></i>
+            </button>
+
+          </div>
+          
+          <div class="text-[10px] text-amber-950/40 tracking-widest font-mono font-bold uppercase mt-1">
+            ::: Gulberg DIY Phone :::
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Compact guide label -->
+      <div class="flex items-center gap-1.5 text-[12px] font-handwritten text-amber-950 font-bold select-none py-1.5 px-3 border border-amber-800/10 border-dashed rounded-md bg-white/50 backdrop-blur-sm max-xs:w-full text-center justify-center">
+        <span>🎮 Press W, A, S, D or Arrow keys to slide!</span>
+      </div>
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- RIGHT COMPONENT: HIGH-DENSITY SIDE CONSOLE HUD      -->
+    <!-- ==================================================== -->
+    <!-- Made 20% smaller (more compact) to keep focus on phone -->
+    <div class="flex flex-col gap-4 w-full max-w-sm lg:max-w-xs xl:max-w-sm">
+      
+      <!-- Heading titles -->
+      <div class="text-center lg:text-left">
+        <div class="inline-flex items-center gap-1 bg-[#ebd4b7] border border-dashed border-amber-800/40 p-0.5 px-2.5 rounded-full shadow-xs">
+          <i data-lucide="sparkles" class="w-3 h-3 text-amber-800 animate-pulse"></i>
+          <span class="text-[9px] font-mono font-bold text-amber-950 uppercase tracking-widest">DIY Educational Suite</span>
+        </div>
+        <h1 class="text-2xl font-extrabold font-handwritten text-amber-950 leading-tight mt-1">
+          Gulberg Toy Slider
+        </h1>
+        <p class="text-[11px] text-amber-950/80 font-handwritten leading-relaxed mt-0.5">
+          Slide the wooden block illustration slices back to their proper order! Adjust difficulty grids, sound types, and styles below.
+        </p>
+      </div>
+
+      <!-- CONDENSED COMPACT STATISTICS HUD -->
+      <div class="bg-[#edd2b1]/80 border-2 border-[#caa885] rounded-xl p-3 shadow-md relative overflow-hidden">
+        <div class="absolute inset-1 border border-[#caa885]/40 border-dashed rounded-[9px] pointer-events-none"></div>
+
+        <div class="grid grid-cols-2 gap-2 relative z-10">
+          <div class="bg-white/70 rounded-lg p-2 border border-amber-800/10 flex flex-col items-center">
+            <span class="flex items-center gap-1 text-amber-900/60 text-[10px] font-handwritten font-bold">
+              <i data-lucide="footprints" class="w-3 h-3 text-amber-700"></i>
+              Slides
+            </span>
+            <span id="movesLabel" class="text-lg font-mono text-amber-950 font-extrabold mt-0.5">0</span>
+          </div>
+
+          <div class="bg-white/70 rounded-lg p-2 border border-amber-800/10 flex flex-col items-center">
+            <span class="flex items-center gap-1 text-amber-900/60 text-[10px] font-handwritten font-bold">
+              <i data-lucide="timer" class="w-3 h-3 text-amber-700"></i>
+              Time Count
+            </span>
+            <span id="timerLabel" class="text-lg font-mono text-amber-950 font-extrabold mt-0.5">00:00</span>
+          </div>
+        </div>
+
+        <!-- High Record Score -->
+        <div class="mt-2 bg-[#fdfbf7] border border-dashed border-amber-900/20 p-1.5 rounded-lg flex justify-between items-center text-[11px] font-handwritten text-amber-950">
+          <div class="flex items-center gap-1">
+            <i data-lucide="trophy" class="w-3.5 h-3.5 text-yellow-600 font-extrabold"></i>
+            <span class="font-bold">Best DIY Craft Record:</span>
+          </div>
+          <span id="bestRecordLabel" class="font-mono font-bold text-amber-900 text-[10px] max-w-[50%] truncate text-right">Unbeaten!</span>
+        </div>
+
+        <!-- Metronome settings ticker -->
+        <div class="mt-2 pt-1 border-t border-amber-900/10 flex items-center justify-between text-[11px] font-handwritten">
+          <span class="text-amber-900/70">Cozy wood ticking beats:</span>
+          <button id="bgBeatBtn" class="bg-white hover:bg-amber-50 text-stone-800 p-0.5 px-2 border border-stone-300 rounded font-bold flex items-center gap-1 shadow-xs active:scale-95 transition-all text-[9.5px]">
+            <i data-lucide="volume-2" class="w-3 h-3"></i>
+            <span id="bgBeatLabel">Beat Off</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- MAIN ACTION CONTROL SHELF -->
+      <div class="grid grid-cols-3 gap-1.5">
+        <button id="shuffleBtn" class="p-1.5 bg-amber-800 hover:bg-amber-900 border border-amber-950 rounded-lg text-white font-handwritten font-bold text-xs shadow hover:scale-[1.02] flex flex-col items-center justify-center gap-0.5 active:scale-95 transition-all">
+          <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+          <span>Shuffle</span>
+        </button>
+        
+        <!-- Live AI Solver next hint path generator (Precise A* algorithm in client side) -->
+        <button id="hintBtn" class="p-1.5 bg-sky-700 hover:bg-sky-850 border border-sky-950 rounded-lg text-white font-handwritten font-bold text-xs shadow hover:scale-[1.02] flex flex-col items-center justify-center gap-0.5 active:scale-95 transition-all">
+          <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-yellow-300"></i>
+          <span>Hint Step</span>
+        </button>
+        
+        <button id="solveBtn" class="p-1.5 bg-emerald-700 hover:bg-emerald-850 border border-emerald-950 rounded-lg text-white font-handwritten font-bold text-xs shadow hover:scale-[1.02] flex flex-col items-center justify-center gap-0.5 active:scale-95 transition-all">
+          <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+          <span>Solve Preset</span>
+        </button>
+      </div>
+
+      <!-- CONDENSED BOX 1: WOOD ILLUSTRATION SELECTION (20% smaller) -->
+      <div class="bg-[#edd2b1]/40 border border-[#caa885] rounded-xl p-3 shadow-xs">
+        <h3 class="text-[12px] font-handwritten font-extrabold text-amber-900 mb-2 flex items-center gap-1">
+          <i data-lucide="palette" class="w-3.5 h-3.5 text-amber-800"></i>
+          1. Character Wooden Board
+        </h3>
+        
+        <div class="grid grid-cols-2 gap-1.5 text-[11px] font-handwritten">
+          <button onclick="selectCharacter('green-monster')" class="char-card active p-1.5 rounded-lg border-2 text-left bg-emerald-50 border-emerald-600 font-bold hover:scale-[1.01] transition-transform" id="btn-green-monster">
+            <span class="block text-amber-950">Dilly Lizard 🦖</span>
+            <span class="text-[8px] text-stone-500 font-normal leading-none mt-0.5 block">Classic forest green</span>
+          </button>
+
+          <button onclick="selectCharacter('bobbly-blue')" class="char-card p-1.5 rounded-lg border text-left bg-white border-stone-200 opacity-85 hover:scale-[1.01] transition-transform" id="btn-bobbly-blue">
+            <span class="block text-amber-954">Bobbly Blue 👑</span>
+            <span class="text-[8px] text-stone-500 font-normal leading-none mt-0.5 block">Patched royal crown</span>
+          </button>
+
+          <button onclick="selectCharacter('yellow-chirp')" class="char-card p-1.5 rounded-lg border text-left bg-white border-stone-200 opacity-85 hover:scale-[1.01] transition-transform" id="btn-yellow-chirp">
+            <span class="block text-amber-954">Chirpy Helmet 🐣</span>
+            <span class="text-[8px] text-stone-500 font-normal leading-none mt-0.5 block">Eggshell military bird</span>
+          </button>
+
+          <button onclick="selectCharacter('candy-cat')" class="char-card p-1.5 rounded-lg border text-left bg-white border-stone-200 opacity-85 hover:scale-[1.01] transition-transform" id="btn-candy-cat">
+            <span class="block text-amber-954">Candy Cat 🐱</span>
+            <span class="text-[8px] text-stone-500 font-normal leading-none mt-0.5 block">Starry bright pink face</span>
+          </button>
+        </div>
+
+        <!-- Inline personal file uploader option -->
+        <div class="mt-2.5 pt-2 border-t border-amber-900/10 flex items-center justify-between text-[11px] font-handwritten">
+          <span class="text-amber-800/80 font-semibold">Play personal image file:</span>
+          <button id="uploadTriggerBtn" class="p-1 px-2 mb-0.5 bg-white hover:bg-amber-100 border border-amber-900/20 rounded font-bold flex items-center gap-1 text-[10px] shadow-xs">
+            <i data-lucide="upload" class="w-3 h-3"></i>
+            Upload Picture
+          </button>
+          <input type="file" id="picUploader" accept="image/*" class="hidden" />
+        </div>
+      </div>
+
+      <!-- CONDENSED BOX 2: GRID SIZE COMPLEXITY -->
+      <div class="bg-[#edd2b1]/40 border border-[#caa885] rounded-xl p-3 shadow-xs">
+        <h3 class="text-[12px] font-handwritten font-extrabold text-amber-900 mb-2 flex items-center gap-1">
+          <i data-lucide="grid" class="w-3.5 h-3.5 text-amber-800"></i>
+          2. Adjust Grid Complexity
+        </h3>
+        
+        <div class="grid grid-cols-4 gap-1 text-center text-[10.5px] font-handwritten">
+          <button onclick="setGridDifficulty('EASY', 2, 2)" id="diff-EASY" class="p-1 border border-stone-200 rounded-lg bg-white hover:border-amber-400">
+            <span class="block font-bold">EASY</span>
+            <span class="block text-[8px] text-amber-800/80 font-mono">2x2 size</span>
+          </button>
+          <button onclick="setGridDifficulty('CLASSIC', 3, 3)" id="diff-CLASSIC" class="p-1 border border-amber-800 rounded-lg bg-amber-50 font-bold text-amber-950">
+            <span class="block font-bold">NORMAL</span>
+            <span class="block text-[8px] text-amber-800/80 font-mono">3x3 size</span>
+          </button>
+          <button onclick="setGridDifficulty('CRAFTY', 4, 3)" id="diff-CRAFTY" class="p-1 border border-stone-200 rounded-lg bg-white hover:border-amber-400">
+            <span class="block font-bold">CRAFTY</span>
+            <span class="block text-[8px] text-amber-800/80 font-mono">3x4 size</span>
+          </button>
+          <button onclick="setGridDifficulty('EXPERT', 4, 4)" id="diff-EXPERT" class="p-1 border border-stone-200 rounded-lg bg-white hover:border-amber-400">
+            <span class="block font-bold">EXPERT</span>
+            <span class="block text-[8px] text-amber-800/80 font-mono">4x4 size</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- CONDENSED BOX 3: ASSISTANT HELPMATES -->
+      <div class="bg-[#edd2b1]/40 border border-[#caa885] rounded-xl p-3 shadow-xs">
+        <h3 class="text-[11.5px] font-handwritten font-extrabold text-amber-900 mb-1.5 flex items-center gap-1">
+          <i data-lucide="help-circle" class="w-3.5 h-3.5 text-amber-800"></i>
+          3. Visual Guidelines Helpers
+        </h3>
+        
+        <div class="grid grid-cols-3 gap-1 text-[10.5px] font-handwritten">
+          <button id="toggleAudioBtn" class="p-1 border-2 border-amber-850 bg-white rounded-lg flex flex-col items-center justify-center gap-0.5 shadow-sm font-bold text-amber-950">
+            <i data-lucide="volume-2" class="w-3.5 h-3.5 text-amber-700"></i>
+            <span>Sound On</span>
+          </button>
+          <button id="toggleNumbersBtn" class="p-1 border-2 border-amber-850 bg-white rounded-lg flex flex-col items-center justify-center gap-0.5 shadow-sm font-bold text-amber-950">
+            <i data-lucide="hash" class="w-3.5 h-3.5 text-amber-700"></i>
+            <span>Numbers</span>
+          </button>
+          <button id="toggleGuidesBtn" class="p-1 border-2 border-stone-200 bg-stone-100 text-stone-500 rounded-lg flex flex-col items-center justify-center gap-0.5 shadow-sm">
+            <i data-lucide="eye" class="w-3.5 h-3.5 text-stone-500"></i>
+            <span>Guides Off</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- CONDENSED BOX 4: PHONE CASING DECOR STYLE -->
+      <div class="bg-[#edd2b1]/40 border border-[#caa885] rounded-xl p-3 shadow-xs">
+        <h3 class="text-[11.5px] font-handwritten font-extrabold text-amber-900 mb-1.5 flex items-center gap-1">
+          <i data-lucide="settings" class="w-3.5 h-3.5 text-amber-800"></i>
+          4. Outer Phone Skin Casing
+        </h3>
+        <div class="grid grid-cols-4 gap-1 text-[10px] font-handwritten text-stone-800">
+          <button onclick="setSkin('plain')" class="skin-btn p-1 border border-stone-300 rounded bg-white font-semibold" id="skin-btn-plain">Plain</button>
+          <button onclick="setSkin('stars')" class="skin-btn p-1 border border-stone-300 rounded bg-white font-semibold" id="skin-btn-stars">Stars</button>
+          <button onclick="setSkin('doodles')" class="skin-btn p-1 border border-stone-300 rounded bg-white font-semibold" id="skin-btn-doodles">Doodles</button>
+          <button onclick="setSkin('stickers')" class="skin-btn active p-1 border-2 border-amber-800 rounded bg-amber-50 font-bold text-amber-950" id="skin-btn-stickers">Stickers</button>
+        </div>
+      </div>
+
+    </div> <!-- End Central Main Workbench Card -->
+
+
+
+  <!-- VICTORY POPUP CONFIRM OVERLAY -->
+  <div id="victory-modal" class="fixed inset-0 bg-stone-900/60 backdrop-blur-xs hidden justify-center items-center z-50 p-4">
+    <div class="relative bg-[#eddcb9] border-4 border-amber-900 rounded-[32px] p-6 max-w-sm w-full text-center shadow-2xl flex flex-col items-center">
+      
+      <!-- Dashed border edge layout inlay -->
+      <div class="absolute inset-2 border-2 border-amber-950/20 border-dashed rounded-[26px] pointer-events-none"></div>
+      
+      <div class="w-20 h-20 rounded-full bg-amber-100 border-4 border-[#ad8c65] flex items-center justify-center mb-3 shadow-md animate-bounce">
+        <i data-lucide="award" class="w-12 h-12 text-[#8c653d]"></i>
+      </div>
+      
+      <h2 class="text-3xl font-extrabold font-handwritten text-amber-950 mb-1">🎉 Master Toy Maker!</h2>
+      <p class="text-xs text-amber-900/70 font-handwritten leading-relaxed mb-4">
+        Fantastic craft! You assembled the wooden diagram pieces back to their original illustration order with pristine accuracy!
+      </p>
+      
+      <div class="w-full bg-[#fdfbf6]/90 p-3 rounded-xl border border-amber-900/15 mb-4 select-none shadow-xs">
+        <div class="grid grid-cols-2 gap-2 text-xs font-handwritten">
+          <div class="flex flex-col items-center border-r border-amber-900/10">
+            <span class="text-stone-505 font-bold">Slides Taken:</span>
+            <span id="winMovesLabel" class="text-2xl font-mono font-extrabold text-[#744c24] mt-1">12</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <span class="text-stone-505 font-bold">Total Duration:</span>
+            <span id="winTimeLabel" class="text-2xl font-mono font-extrabold text-[#744c24] mt-1">00:34</span>
+          </div>
+        </div>
+      </div>
+      
+      <button id="winResetBtn" class="w-full py-2.5 bg-amber-800 hover:bg-amber-900 border border-amber-950 rounded-xl text-white font-handwritten font-extrabold text-sm shadow-md active:scale-95 transition-all">
+        Assemble another board!
+      </button>
+    </div>
+  </div>
+
+  <canvas id="confetti-canvas" class="absolute inset-0 pointer-events-none z-30 w-full h-full hidden"></canvas>
+
+  <!-- ==================================================== -->
+  <!-- GAME ENGINES & GRAPHIC SCRIPTS                      -->
+  <!-- ==================================================== -->
+  <script>
+    class GulbergAudioSynthesizer {
+      constructor() {
+        this.ctx = null;
+        this.isMuted = false;
+        this.backgroundIntervalId = null;
+        this.isBeatPlaying = false;
+      }
+      initCtx() {
+        if (!this.ctx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioContextClass();
+        }
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+      }
+      setMuted(muted) {
+        this.isMuted = muted;
+        if (muted && this.isBeatPlaying) this.stopBackgroundBeat();
+      }
+      playSlide() {
+        if (this.isMuted) return;
+        this.initCtx();
+        if (!this.ctx) return;
+        const actx = this.ctx;
+        const dest = actx.destination;
+
+        const bufferSize = actx.sampleRate * 0.12;
+        const buffer = actx.createBuffer(1, bufferSize, actx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+        const noiseSource = actx.createBufferSource();
+        noiseSource.buffer = buffer;
+
+        const filter = actx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1400, actx.currentTime);
+        filter.Q.setValueAtTime(5, actx.currentTime);
+
+        const noiseGain = actx.createGain();
+        noiseGain.gain.setValueAtTime(0.04, actx.currentTime);
+        noiseGain.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.12);
+
+        noiseSource.connect(filter);
+        filter.connect(noiseGain);
+        noiseGain.connect(dest);
+        noiseSource.start();
+
+        const osc = actx.createOscillator();
+        const tapGain = actx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(180, actx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(80, actx.currentTime + 0.08);
+
+        tapGain.gain.setValueAtTime(0.32, actx.currentTime + 0.05);
+        tapGain.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.15);
+
+        const boxFilter = actx.createBiquadFilter();
+        boxFilter.type = 'bandpass';
+        boxFilter.frequency.setValueAtTime(320, actx.currentTime);
+
+        osc.connect(boxFilter);
+        boxFilter.connect(tapGain);
+        tapGain.connect(dest);
+
+        osc.start(actx.currentTime + 0.05);
+        osc.stop(actx.currentTime + 0.18);
+      }
+      playThump() {
+        if (this.isMuted) return;
+        this.initCtx();
+        if (!this.ctx) return;
+        const actx = this.ctx;
+        const osc = actx.createOscillator();
+        const gainNode = actx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(110, actx.currentTime);
+        osc.frequency.linearRampToValueAtTime(60, actx.currentTime + 0.12);
+
+        gainNode.gain.setValueAtTime(0.35, actx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.13);
+
+        osc.connect(gainNode);
+        gainNode.connect(actx.destination);
+        osc.start();
+        osc.stop(actx.currentTime + 0.14);
+      }
+      playVictory() {
+        if (this.isMuted) return;
+        this.initCtx();
+        if (!this.ctx) return;
+        const actx = this.ctx;
+        const notes = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50];
+        const delayStep = 0.08;
+
+        notes.forEach((freq, idx) => {
+          const time = actx.currentTime + idx * delayStep;
+          const osc = actx.createOscillator();
+          const gainNode = actx.createGain();
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, time);
+          gainNode.gain.setValueAtTime(0, time);
+          gainNode.gain.linearRampToValueAtTime(0.2, time + 0.03);
+          gainNode.gain.exponentialRampToValueAtTime(0.001, time + 0.5);
+
+          osc.connect(gainNode);
+          gainNode.connect(actx.destination);
+          osc.start(time);
+          osc.stop(time + 0.55);
+        });
+      }
+      startBackgroundMetronome() {
+        if (this.isMuted || this.isBeatPlaying) return;
+        this.initCtx();
+        if (!this.ctx) return;
+        this.isBeatPlaying = true;
+        let step = 0;
+
+        const scheduleBeat = () => {
+          const actx = this.ctx;
+          if (!actx || this.isMuted) return;
+          const time = actx.currentTime;
+          const osc = actx.createOscillator();
+          const gain = actx.createGain();
+
+          osc.type = 'triangle';
+          if (step % 4 === 0) {
+            osc.frequency.setValueAtTime(600, time);
+            gain.gain.setValueAtTime(0.012, time);
+          } else {
+            osc.frequency.setValueAtTime(450, time);
+            gain.gain.setValueAtTime(0.005, time);
+          }
+
+          gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.03);
+          osc.connect(gain);
+          gain.connect(actx.destination);
+          osc.start(time);
+          osc.stop(time + 0.04);
+
+          step = (step + 1) % 16;
+        };
+        this.backgroundIntervalId = setInterval(scheduleBeat, 400);
+      }
+      stopBackgroundBeat() {
+        this.isBeatPlaying = false;
+        if (this.backgroundIntervalId) {
+          clearInterval(this.backgroundIntervalId);
+          this.backgroundIntervalId = null;
+        }
+      }
+    }
+
+    const audio = new GulbergAudioSynthesizer();
+
+    // Board states
+    let difficulty = 'CLASSIC'; 
+    let currentCols = 3;
+    let currentRows = 3;
+
+    let selectedCharId = 'green-monster';
+    let uploadedImageElement = null; 
+    let tiles = [];
+    let moves = 0;
+    let timeSeconds = 0;
+    let timingInterval = null;
+    let isGameRunning = false;
+    let isSolved = false;
+    let hintIdx = -1;
+
+    let showNumbers = true;
+    let showGuides = false;
+    let isMuted = false;
+
+    let referenceImageUri = '';
+    const draggableIds = ['desk-ruler', 'desk-pencil', 'desk-scissors', 'desk-mug'];
+
+    function drawGulbergBase(ctx, w, h) {
+      // Light wood colors
+      ctx.fillStyle = '#dfc4a2';
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = '#d2b48c';
+      ctx.lineWidth = 1.2;
+      for (let i = 8; i < w; i += 12) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i, h);
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#ad8f67';
+      for (let i = 0; i < 200; i++) {
+        const rx = Math.random() * w;
+        const ry = Math.random() * h;
+        const size = Math.random() * 2 + 0.5;
+        ctx.fillRect(rx, ry, size, size);
+      }
+      const grad = ctx.createRadialGradient(w/2, h/2, Math.min(w,h)/3, w/2, h/2, Math.max(w,h)*0.7);
+      grad.addColorStop(0, 'rgba(210, 180, 140, 0)');
+      grad.addColorStop(1, 'rgba(139, 115, 85, 0.35)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    function sketchLine(ctx, points, strokeColor, lineWidth, isDashed = false) {
+      ctx.save();
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = lineWidth;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      if (isDashed) ctx.setLineDash([8, 6]);
+
+      for (let pass = 0; pass < 2; pass++) {
+        ctx.beginPath();
+        const jx = (Math.random() - 0.5) * 1.5;
+        const jy = (Math.random() - 0.5) * 1.5;
+        ctx.moveTo(points[0].x + jx, points[0].y + jy);
+        for (let i = 1; i < points.length; i++) {
+          const mx = (points[i-1].x + points[i].x) / 2;
+          const my = (points[i-1].y + points[i].y) / 2;
+          const px = points[i].x + (Math.random() - 0.5) * 1.5;
+          const py = points[i].y + (Math.random() - 0.5) * 1.5;
+          ctx.quadraticCurveTo(mx + jx, my + jy, px, py);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function sketchEllipse(ctx, cx, cy, rx, ry, strokeColor, fillColor, lineWidth = 3) {
+      ctx.save();
+      const points = [];
+      const steps = 30;
+      for (let i = 0; i <= steps; i++) {
+        const angle = (i / steps) * Math.PI * 2;
+        points.push({ x: cx + Math.cos(angle) * rx, y: cy + Math.sin(angle) * ry });
+      }
+      if (fillColor) {
+        ctx.fillStyle = fillColor;
+        ctx.beginPath();
+        ctx.moveTo(points[0].x, points[0].y);
+        for (let i = 1; i < points.length; i++) ctx.lineTo(points[i].x, points[i].y);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.globalAlpha = 0.22;
+        ctx.strokeStyle = fillColor;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (let sy = cy - ry * 0.8; sy < cy + ry * 0.8; sy += 6) {
+          const factor = Math.sqrt(1 - Math.pow((sy - cy)/ry, 2));
+          const span = rx * factor * 0.82;
+          ctx.moveTo(cx - span + (Math.random()-0.5)*4, sy);
+          ctx.lineTo(cx + span + (Math.random()-0.5)*4, sy + (Math.random()-0.5)*3);
+        }
+        ctx.stroke();
+        ctx.globalAlpha = 1.0;
+      }
+      sketchLine(ctx, points, strokeColor, lineWidth);
+      ctx.restore();
+    }
+
+    function drawPresetCharacter(ctx, charId, w, h) {
+      drawGulbergBase(ctx, w, h);
+      const cx = w / 2;
+      const cy = h / 2;
+
+      if (charId === 'custom-upload' && uploadedImageElement) {
+        ctx.save();
+        const scale = Math.max(w / uploadedImageElement.width, h / uploadedImageElement.height);
+        const x = (w - uploadedImageElement.width * scale) / 2;
+        const y = (h - uploadedImageElement.height * scale) / 2;
+        ctx.drawImage(uploadedImageElement, x, y, uploadedImageElement.width * scale, uploadedImageElement.height * scale);
+        ctx.fillStyle = 'rgba(210, 180, 140, 0.2)'; 
+        ctx.fillRect(0,0, w, h);
+        ctx.strokeStyle = 'rgba(0,0,0,0.5)';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(3, 3, w-6, h-6);
+        ctx.restore();
+        return;
+      }
+
+      if (charId === 'green-monster') {
+        const headY = cy - 90;
+        const leftArmPoints = [
+          { x: cx - 40, y: cy - 20 }, { x: cx - 110, y: cy - 10 },
+          { x: cx - 135, y: cy + 40 }, { x: cx - 110, y: cy + 90 }
+        ];
+        sketchLine(ctx, leftArmPoints, '#1e824c', 30);
+        sketchLine(ctx, leftArmPoints, '#2ecc71', 18);
+        sketchEllipse(ctx, cx-110, cy+95, 12, 12, '#333333', '#ffffff', 3);
+
+        const rightArmPoints = [
+          { x: cx + 40, y: cy - 10 }, { x: cx + 110, y: cy },
+          { x: cx + 130, y: cy + 50 }, { x: cx + 115, y: cy + 105 }
+        ];
+        sketchLine(ctx, rightArmPoints, '#1e824c', 30);
+        sketchLine(ctx, rightArmPoints, '#2ecc71', 18);
+        sketchEllipse(ctx, cx+115, cy+110, 12, 12, '#333333', '#ffffff', 3);
+
+        sketchLine(ctx, [{ x: cx - 30, y: cy + 80 }, { x: cx - 40, y: cy + 180 }], '#1e824c', 32);
+        sketchLine(ctx, [{ x: cx - 30, y: cy + 80 }, { x: cx - 40, y: cy + 180 }], '#2ecc71', 20);
+        sketchLine(ctx, [{ x: cx + 30, y: cy + 80 }, { x: cx + 40, y: cy + 185 }], '#1e824c', 32);
+        sketchLine(ctx, [{ x: cx + 30, y: cy + 80 }, { x: cx + 40, y: cy + 185 }], '#2ecc71', 20);
+
+        sketchEllipse(ctx, cx, cy+30, 48, 72, '#1e824c', '#2ecc71', 4);
+        sketchEllipse(ctx, cx, headY, 60, 50, '#1e824c', '#2ecc71', 4);
+
+        sketchEllipse(ctx, cx - 26, headY - 15, 18, 18, '#111111', '#ffffff', 3.5);
+        sketchEllipse(ctx, cx - 23, headY - 14, 6, 6, '#111111', '#111111', 1);
+        sketchEllipse(ctx, cx + 24, headY - 15, 18, 18, '#111111', '#ffffff', 3.5);
+        sketchEllipse(ctx, cx + 27, headY - 17, 6, 6, '#111111', '#111111', 1);
+
+        const mouthY = headY + 30;
+        sketchEllipse(ctx, cx, mouthY, 40, 18, '#111111', '#111111', 3.5);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#111111';
+        ctx.lineWidth = 2;
+        for (let i = -2; i <= 1; i++) {
+          ctx.fillRect(cx + i * 11 + 2, mouthY - 15, 8, 10);
+          ctx.strokeRect(cx + i * 11 + 2, mouthY - 15, 8, 10);
+          ctx.fillRect(cx + i * 11 + 2, mouthY + 4, 8, 10);
+          ctx.strokeRect(cx + i * 11 + 2, mouthY + 4, 8, 10);
+        }
+
+      } else if (charId === 'bobbly-blue') {
+        const headY = cy - 20;
+        sketchEllipse(ctx, cx, cy+90, 78, 90, '#1c3e72', '#4171bd', 4);
+        sketchEllipse(ctx, cx, headY, 82, 78, '#1c3e72', '#4171bd', 4);
+
+        ctx.save();
+        ctx.fillStyle = '#f5b041';
+        ctx.strokeStyle = '#935116';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(cx-40, headY-60); ctx.lineTo(cx-30, headY-95);
+        ctx.lineTo(cx-12, headY-75); ctx.lineTo(cx, headY-108);
+        ctx.lineTo(cx+12, headY-75); ctx.lineTo(cx+30, headY-95);
+        ctx.lineTo(cx+40, headY-60);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.restore();
+
+        sketchLine(ctx, [{x: cx-35, y: headY-22}, {x: cx-15, y: headY-2}], '#111111', 4);
+        sketchLine(ctx, [{x: cx-15, y: headY-22}, {x: cx-35, y: headY-2}], '#111111', 4);
+
+        sketchEllipse(ctx, cx+22, headY-12, 20, 20, '#111111', '#ffffff', 3.5);
+        sketchEllipse(ctx, cx+20, headY-10, 8, 8, '#111111', '#111111', 1);
+
+        sketchEllipse(ctx, cx, headY+32, 25, 12, '#111111', '#111111', 3);
+        sketchEllipse(ctx, cx - 12, headY+42, 12, 15, '#1cb5bd', '#5dade2', 1);
+
+      } else if (charId === 'yellow-chirp') {
+        const bodyY = cy + 40;
+        sketchEllipse(ctx, cx, bodyY, 90, 90, '#b7950b', '#f4d03f', 4);
+        sketchEllipse(ctx, cx-88, bodyY-10, 24, 12, '#b7950b', '#f5b041', 3);
+        sketchEllipse(ctx, cx+88, bodyY-12, 24, 12, '#b7950b', '#f5b041', 3);
+        sketchEllipse(ctx, cx-40, bodyY, 14, 10, '#ba4a00', '#eb984e', 1);
+        sketchEllipse(ctx, cx+40, bodyY, 14, 10, '#ba4a00', '#eb984e', 1);
+
+        sketchEllipse(ctx, cx-24, bodyY-24, 15, 17, '#111111', '#111111', 2);
+        sketchEllipse(ctx, cx-28, bodyY-28, 5, 5, '#ffffff', '#ffffff', 1);
+        sketchEllipse(ctx, cx+24, bodyY-24, 15, 17, '#111111', '#111111', 2);
+        sketchEllipse(ctx, cx+20, bodyY-28, 5, 5, '#ffffff', '#ffffff', 1);
+
+        sketchEllipse(ctx, cx, bodyY-4, 12, 8, '#b7950b', '#e67e22', 3);
+
+        ctx.save();
+        ctx.fillStyle = '#f2f4f4';
+        ctx.strokeStyle = '#7f8c8d';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.arc(cx, bodyY-55, 64, Math.PI, 0, false);
+        ctx.lineTo(cx+64, bodyY-50); ctx.lineTo(cx+40, bodyY-32);
+        ctx.lineTo(cx+20, bodyY-50); ctx.lineTo(cx, bodyY-26);
+        ctx.lineTo(cx-20, bodyY-50); ctx.lineTo(cx-40, bodyY-32);
+        ctx.lineTo(cx-64, bodyY-50);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.restore();
+
+      } else if (charId === 'candy-cat') {
+        const catY = cy + 15;
+        sketchLine(ctx, [{x: cx-50, y: catY+80}, {x: cx-90, y: catY+75}, {x: cx-100, y: catY+30}], '#943126', 15);
+
+        ctx.save();
+        ctx.fillStyle = '#f1948a';
+        ctx.strokeStyle = '#943126';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(cx-62, catY-20); ctx.lineTo(cx-80, catY-75); ctx.lineTo(cx-22, catY-40);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(cx+62, catY-20); ctx.lineTo(cx+80, catY-75); ctx.lineTo(cx+22, catY-40);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.restore();
+
+        sketchEllipse(ctx, cx, catY-5, 75, 65, '#943126', '#f1948a', 4);
+        sketchEllipse(ctx, cx-25, catY-15, 16, 16, '#78281f', '#fdedec', 3);
+        sketchEllipse(ctx, cx+25, catY-15, 16, 16, '#78281f', '#fdedec', 3);
+
+        ctx.fillStyle = '#f39c12';
+        ctx.strokeStyle = '#d35400';
+        ctx.lineWidth = 1;
+        const drawStar = (sx, sy, r) => {
+          ctx.beginPath();
+          for(let i=0; i<5; i++) {
+            const a = (i * 4 * Math.PI)/5 - Math.PI/2;
+            ctx.lineTo(sx + Math.cos(a)*r, sy + Math.sin(a)*r);
+          }
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+        };
+        drawStar(cx-25, catY-15, 10);
+        drawStar(cx+25, catY-15, 10);
+
+        sketchLine(ctx, [{x: cx-60, y: catY+4}, {x: cx-95, y: catY}], '#333333', 1.8);
+        sketchLine(ctx, [{x: cx+60, y: catY+4}, {x: cx+95, y: catY}], '#333333', 1.8);
+
+        sketchEllipse(ctx, cx, catY+55, 70, 80, '#943126', '#f1948a', 4);
+        sketchEllipse(ctx, cx, catY+50, 15, 15, '#78281f', '#e74c3c', 2);
+      }
+
+      ctx.save();
+      ctx.strokeStyle = 'rgba(139, 115, 85, 0.35)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([10, 8]);
+      ctx.strokeRect(10, 10, w - 20, h - 20);
+      ctx.restore();
+    }
+
+    function recreateReferenceImage() {
+      const canvas = document.createElement('canvas');
+      // Perfect high-integrity card sizing for large game board stage on screen
+      canvas.width = 390;
+      canvas.height = 500;
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        drawPresetCharacter(ctx, selectedCharId, canvas.width, canvas.height);
+        referenceImageUri = canvas.toDataURL();
+      }
+    }
+
+    function generateSolvableBoard(rows, cols) {
+      const total = rows * cols;
+      let list = [];
+      for(let i = 0; i < total; i++) {
+        list.push({ id: i, correctIndex: i, isEmpty: i === total - 1 });
+      }
+
+      let emptyIdx = total - 1;
+      const shuffleRounds = rows * cols * 15;
+      for (let step = 0; step < shuffleRounds; step++) {
+        const eRow = Math.floor(emptyIdx / cols);
+        const eCol = emptyIdx % cols;
+        const neighbors = [];
+
+        if (eRow > 0) neighbors.push(emptyIdx - cols);
+        if (eRow < rows - 1) neighbors.push(emptyIdx + cols);
+        if (eCol > 0) neighbors.push(emptyIdx - 1);
+        if (eCol < cols - 1) neighbors.push(emptyIdx + 1);
+
+        const swapTarget = neighbors[Math.floor(Math.random() * neighbors.length)];
+        const temp = list[emptyIdx];
+        list[emptyIdx] = list[swapTarget];
+        list[swapTarget] = temp;
+        emptyIdx = swapTarget;
+      }
+      return list;
+    }
+
+    // --- A* DYNAMIC ASSISTANT PATH FINDER ---
+    function getManhattan(state) {
+      let dist = 0;
+      const total_nodes = currentRows * currentCols;
+      for (let i = 0; i < state.length; i++) {
+        if (state[i] === total_nodes - 1) continue;
+        let r1 = Math.floor(i / currentCols), c1 = i % currentCols;
+        let r2 = Math.floor(state[i] / currentCols), c2 = state[i] % currentCols;
+        dist += Math.abs(r1 - r2) + Math.abs(c1 - c2);
+      }
+      return dist;
+    }
+
+    function findNextHintMove() {
+      let startState = tiles.map(t => t.correctIndex);
+      let total_nodes = currentRows * currentCols;
+      let goalState = tiles.map((_, i) => i);
+      let emptyIdx = tiles.findIndex(t => t.isEmpty);
+
+      if (startState.join(',') === goalState.join(',')) return -1;
+
+      let startH = getManhattan(startState);
+      let queue = [{ state: startState, emptyIdx: emptyIdx, path: [], g: 0, f: startH }];
+      let visited = new Set();
+      visited.add(startState.join(','));
+
+      let nodesExpanded = 0;
+      let maxLimit = (currentRows * currentCols > 12) ? 1500 : 3500;
+
+      while (queue.length > 0 && nodesExpanded < maxLimit) {
+        queue.sort((a, b) => a.f - b.f); 
+        let curr = queue.shift();
+        nodesExpanded++;
+
+        if (curr.state.join(',') === goalState.join(',')) {
+          return curr.path[0];
+        }
+
+        let eRow = Math.floor(curr.emptyIdx / currentCols);
+        let eCol = curr.emptyIdx % currentCols;
+        let neighbors = [];
+
+        if (eRow > 0) neighbors.push(curr.emptyIdx - currentCols);
+        if (eRow < currentRows - 1) neighbors.push(curr.emptyIdx + currentCols);
+        if (eCol > 0) neighbors.push(curr.emptyIdx - 1);
+        if (eCol < currentCols - 1) neighbors.push(curr.emptyIdx + 1);
+
+        for (let n of neighbors) {
+          let newState = [...curr.state];
+          let temp = newState[curr.emptyIdx];
+          newState[curr.emptyIdx] = newState[n];
+          newState[n] = temp;
+
+          let stateStr = newState.join(',');
+          if (!visited.has(stateStr)) {
+            visited.add(stateStr);
+            let g = curr.g + 1;
+            let h = getManhattan(newState);
+            queue.push({
+              state: newState,
+              emptyIdx: n,
+              path: [...curr.path, n],
+              g: g,
+              f: g + h
+            });
+          }
+        }
+      }
+      return -1; 
+    }
+
+    function renderBoardHTML() {
+      const stage = document.getElementById('game-stage');
+      stage.innerHTML = '';
+
+      const w = stage.clientWidth || 390;
+      const h = stage.clientHeight || 500;
+      const colWidth = w / currentCols;
+      const rowHeight = h / currentRows;
+
+      tiles.forEach((tile, currentIdx) => {
+        const row = Math.floor(currentIdx / currentCols);
+        const col = currentIdx % currentCols;
+
+        const posX = col * colWidth;
+        const posY = row * rowHeight;
+
+        const origCol = tile.correctIndex % currentCols;
+        const origRow = Math.floor(tile.correctIndex / currentCols);
+
+        // Convert percentage values for exact slide alignments
+        const bgShiftCol = currentCols > 1 ? (origCol / (currentCols - 1)) * 100 : 0;
+        const bgShiftRow = currentRows > 1 ? (origRow / (currentRows - 1)) * 105 : 0;
+
+        const isEmpty = tile.isEmpty && !isSolved;
+
+        const div = document.createElement('div');
+        div.className = 'absolute transition-all duration-200 ease-out p-[2px] select-none cursor-pointer';
+        div.style.width = `${colWidth}px`;
+        div.style.height = `${rowHeight}px`;
+        div.style.left = `${posX}px`;
+        div.style.top = `${posY}px`;
+        div.style.visibility = isEmpty ? 'hidden' : 'visible';
+
+        const card = document.createElement('div');
+        card.className = `relative w-full h-full bg-[#ebd1b1] rounded-md border-2 border-[#ad8c65] shadow-sm hover:border-[#835f37] active:scale-95 transition-all overflow-hidden flex items-center justify-center`;
+        
+        if (referenceImageUri) {
+          const imgSlice = document.createElement('div');
+          imgSlice.className = 'absolute inset-[1px] rounded-xs pointer-events-none bg-no-repeat';
+          imgSlice.style.backgroundImage = `url(${referenceImageUri})`;
+          imgSlice.style.backgroundSize = `${currentCols * 100}% ${currentRows * 100}%`;
+          imgSlice.style.backgroundPosition = `${bgShiftCol}% ${bgShiftRow}%`;
+          card.appendChild(imgSlice);
+        }
+
+        if (showNumbers && !tile.isEmpty) {
+          const numBadge = document.createElement('div');
+          numBadge.className = 'absolute top-1.5 left-2 w-5.5 h-5.5 bg-[#faf5ec]/95 border border-[#ad8c65] rounded-full flex items-center justify-center text-[10px] font-mono text-amber-900 font-bold shadow-xs';
+          numBadge.innerText = tile.correctIndex + 1;
+          card.appendChild(numBadge);
+        }
+
+        if (showGuides && !tile.isEmpty) {
+          const pulseBorder = document.createElement('div');
+          pulseBorder.className = 'absolute inset-0 bg-yellow-500/10 border border-yellow-400 border-dashed pointer-events-none animate-pulse';
+          card.appendChild(pulseBorder);
+        }
+
+        // HINT PATH SELECTION
+        if (currentIdx === hintIdx && !tile.isEmpty) {
+          const hintHighlight = document.createElement('div');
+          hintHighlight.className = 'absolute inset-0 bg-blue-500/25 border-[3px] border-blue-550 rounded-md pointer-events-none animate-pulse z-20 shadow-[0_0_12px_rgba(59,130,246,0.9)]';
+          card.appendChild(hintHighlight);
+        }
+
+        div.appendChild(card);
+        div.onclick = () => handleBlockClick(currentIdx);
+        stage.appendChild(div);
+      });
+    }
+
+    function handleBlockClick(clickedIdx) {
+      if (isSolved) return;
+
+      const emptyIdx = tiles.findIndex(t => t.isEmpty);
+      const clickRow = Math.floor(clickedIdx / currentCols);
+      const clickCol = clickedIdx % currentCols;
+      const emptyRow = Math.floor(emptyIdx / currentCols);
+      const emptyCol = emptyIdx % currentCols;
+
+      const delta = Math.abs(clickRow - emptyRow) + Math.abs(clickCol - emptyCol);
+      
+      if (delta === 1) {
+        const temp = tiles[emptyIdx];
+        tiles[emptyIdx] = tiles[clickedIdx];
+        tiles[clickedIdx] = temp;
+
+        hintIdx = -1; // reset clue light on any slide
+        moves++;
+        document.getElementById('movesLabel').innerText = moves;
+
+        if (!isGameRunning) {
+          isGameRunning = true;
+          startTimingCounter();
+        }
+
+        checkParityVictory();
+      } else {
+        audio.playThump(); 
+      }
+    }
+
+    function checkParityVictory() {
+      const matched = tiles.every((t, idx) => t.correctIndex === idx);
+      if (matched) {
+        isSolved = true;
+        isGameRunning = false;
+        clearInterval(timingInterval);
+        
+        audio.playVictory();
+
+        const overlay = document.getElementById('solved-overlay');
+        overlay.style.backgroundImage = `url(${referenceImageUri})`;
+        overlay.style.opacity = '1';
+        overlay.style.transform = 'scale(1)';
+
+        saveBestRecord();
+        showVictoryScreen();
+      } else {
+        audio.playSlide(); 
+        renderBoardHTML();
+      }
+    }
+
+    function startTimingCounter() {
+      clearInterval(timingInterval);
+      timingInterval = setInterval(() => {
+        timeSeconds++;
+        const mins = Math.floor(timeSeconds / 60).toString().padStart(2, '0');
+        const secs = (timeSeconds % 60).toString().padStart(2, '0');
+        document.getElementById('timerLabel').innerText = `${mins}:${secs}`;
+      }, 1000);
+    }
+
+    function resetPuzzle() {
+      isSolved = false;
+      isGameRunning = false;
+      moves = 0;
+      timeSeconds = 0;
+      hintIdx = -1;
+      clearInterval(timingInterval);
+      
+      document.getElementById('movesLabel').innerText = '0';
+      document.getElementById('timerLabel').innerText = '00:00';
+      
+      const overlay = document.getElementById('solved-overlay');
+      overlay.style.opacity = '0';
+      overlay.style.transform = 'scale(0.95)';
+
+      recreateReferenceImage();
+      tiles = generateSolvableBoard(currentRows, currentCols);
+      renderBoardHTML();
+      loadBestScoreDisplay();
+    }
+
+    function instantQuickSolve() {
+      hintIdx = -1;
+      tiles = Array.from({ length: currentRows * currentCols }).map((_, idx) => ({
+        id: idx,
+        correctIndex: idx,
+        isEmpty: idx === (currentRows * currentCols - 1)
+      }));
+      checkParityVictory();
+    }
+
+    window.selectCharacter = function(charId) {
+      selectedCharId = charId;
+      uploadedImageElement = null;
+
+      document.querySelectorAll('.char-card').forEach(c => {
+        c.className = 'char-card p-1.5 rounded-lg border text-left bg-white border-stone-200 opacity-85 hover:scale-[1.01] transition-all';
+      });
+
+      const element = document.getElementById(`btn-${charId}`);
+      if (element) {
+        let col = charId === 'green-monster' ? 'emerald' : charId === 'bobbly-blue' ? 'blue' : charId === 'yellow-chirp' ? 'yellow' : 'pink';
+        element.className = `char-card active p-1.5 rounded-lg border-2 text-left bg-${col}-50 border-${col}-600 font-bold hover:scale-[1.01] transition-transform text-amber-950`;
+      }
+
+      resetPuzzle();
+    };
+
+    window.setGridDifficulty = function(level, rows, cols) {
+      difficulty = level;
+      currentRows = rows;
+      currentCols = cols;
+
+      document.querySelectorAll('[id^="diff-"]').forEach(btn => {
+        btn.className = 'p-1 border border-stone-200 rounded-lg bg-white hover:border-amber-400';
+      });
+
+      const currentBtn = document.getElementById(`diff-${level}`);
+      if (currentBtn) {
+        currentBtn.className = 'p-1 border border-amber-800 rounded-lg bg-amber-50 font-bold text-amber-950';
+      }
+
+      resetPuzzle();
+    };
+
+    function saveBestRecord() {
+      const key = `gulberg_best_${difficulty}_${selectedCharId}`;
+      const record = {
+        moves: moves,
+        timeSeconds: timeSeconds,
+        playerName: document.getElementById('playerName').value || 'Craft Kid'
+      };
+
+      const stored = localStorage.getItem(key);
+      let isBetter = true;
+
+      if (stored) {
+        const old = JSON.parse(stored);
+        if (old.moves < moves) isBetter = false;
+        else if (old.moves === moves && old.timeSeconds <= timeSeconds) isBetter = false;
+      }
+
+      if (isBetter) localStorage.setItem(key, JSON.stringify(record));
+    }
+
+    function loadBestScoreDisplay() {
+      const key = `gulberg_best_${difficulty}_${selectedCharId}`;
+      const stored = localStorage.getItem(key);
+      const label = document.getElementById('bestRecordLabel');
+
+      if (stored) {
+        const old = JSON.parse(stored);
+        const mins = Math.floor(old.timeSeconds / 60).toString().padStart(2, '0');
+        const secs = (old.timeSeconds % 60).toString().padStart(2, '0');
+        label.innerText = `${old.moves} slides (${mins}:${secs}) by ${old.playerName}`;
+      } else {
+        label.innerText = 'Unbeaten!';
+      }
+    }
+
+    window.setSkin = function(style) {
+      const doodles = document.getElementById('skin-doodles');
+      doodles.innerHTML = '';
+
+      if (style === 'stars') {
+        doodles.innerHTML = `
+          <div class="absolute inset-0 pointer-events-none opacity-40 select-none text-xs text-blue-600 font-bold">
+            <div class="absolute top-16 left-6 rotate-12">★</div>
+            <div class="absolute top-32 right-8 text-base text-violet-600 -rotate-12">✦</div>
+            <div class="absolute bottom-36 left-5 text-lg text-amber-600 rotate-45">★</div>
+            <div class="absolute bottom-20 right-6 text-pink-500 -rotate-6">✦</div>
+          </div>
+        `;
+      } else if (style === 'doodles') {
+        doodles.innerHTML = `
+          <div class="absolute inset-0 pointer-events-none opacity-30 select-none font-handwritten text-[10px] text-amber-900">
+            <div class="absolute top-14 left-6 border border-amber-800 border-dashed p-0.5 rounded-sm">DIY PHONE MODEL #1</div>
+            <div class="absolute top-[120px] left-2 text-pink-600 -rotate-12">❤ love craft</div>
+            <div class="absolute bottom-40 right-2 text-sky-600 rotate-12">Super Slider!</div>
+            <div class="absolute bottom-[80px] left-4 text-xs text-amber-800 rotate-[45deg]">✂ CUT LINE</div>
+          </div>
+        `;
+      } else if (style === 'stickers') {
+        doodles.innerHTML = `
+          <div class="absolute inset-0 pointer-events-none select-none text-[9.5px] font-mono font-bold">
+            <div class="absolute top-14 left-4 bg-yellow-100 border border-yellow-300 px-1.5 py-0.5 rounded-sm shadow-xs -rotate-12 text-yellow-800">★ SLIDER PRO</div>
+            <div class="absolute top-32 right-2 bg-pink-100 border border-pink-300 px-1.5 py-0.5 rounded-sm shadow-xs rotate-6 text-pink-800">✿ SWEET</div>
+            <div class="absolute bottom-24 left-3 bg-emerald-100 border border-emerald-300 px-1.5 py-0.5 rounded-sm shadow-xs rotate-12 text-emerald-800">🍀 COZY</div>
+          </div>
+        `;
+      }
+
+      document.querySelectorAll('.skin-btn').forEach(b => {
+        b.className = 'skin-btn p-1 border border-stone-300 rounded bg-white font-semibold text-stone-800';
+      });
+      const b = document.getElementById(`skin-btn-${style}`);
+      if (b) b.className = 'skin-btn active p-1 border-2 border-amber-800 rounded bg-amber-50 font-bold text-amber-950';
+    };
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isFullscreenActive && !document.fullscreenElement) {
+        const parentBlock = document.getElementById('gulberg-phone');
+        parentBlock.classList.remove('fixed', 'inset-4', 'sm:inset-8', 'm-auto', 'z-50', 'shadow-[0_0_60px_rgba(0,0,0,0.85)]');
+        updateFullscreenStyles(false);
+        return;
+      }
+
+      if (isSolved) return;
+
+      const emptyIdx = tiles.findIndex(t => t.isEmpty);
+      if (emptyIdx === -1) return;
+
+      const emptyRow = Math.floor(emptyIdx / currentCols);
+      const emptyCol = emptyIdx % currentCols;
+      let targetIdx = -1;
+
+      if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+        if (emptyRow < currentRows - 1) targetIdx = emptyIdx + currentCols;
+      } else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
+        if (emptyRow > 0) targetIdx = emptyIdx - currentCols;
+      } else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+        if (emptyCol < currentCols - 1) targetIdx = emptyIdx + 1;
+      } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+        if (emptyCol > 0) targetIdx = emptyIdx - 1;
+      }
+
+      if (targetIdx !== -1 && targetIdx < tiles.length) {
+        e.preventDefault();
+        handleBlockClick(targetIdx);
+      }
+    });
+
+    function showVictoryScreen() {
+      document.getElementById('winMovesLabel').innerText = moves;
+      const mins = Math.floor(timeSeconds / 60).toString().padStart(2, '0');
+      const secs = (timeSeconds % 60).toString().padStart(2, '0');
+      document.getElementById('winTimeLabel').innerText = `${mins}:${secs}`;
+      document.getElementById('victory-modal').style.display = 'flex';
+      launchFallingScrapsConfetti();
+    }
+
+    function launchFallingScrapsConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      canvas.style.display = 'block';
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#ef4444', '#3b82f6', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6', '#fcd34d', '#2ecc71'];
+      let particles = [];
+
+      for (let i = 0; i < 90; i++) {
+        const fromLeft = Math.random() < 0.5;
+        particles.push({
+          x: fromLeft ? 0 : canvas.width,
+          y: canvas.height - 40,
+          vx: (fromLeft ? 1 : -1) * (Math.random() * 8 + 4),
+          vy: -(Math.random() * 12 + 6),
+          color: colors[Math.floor(Math.random() * colors.length)],
+          size: Math.random() * 8 + 6,
+          rotation: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.12,
+          shape: ['circle', 'square', 'triangle'][Math.floor(Math.random() * 3)]
+        });
+      }
+
+      let animId;
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        particles.forEach((p, idx) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.28; 
+          p.vx *= 0.98; 
+          p.rotation += p.rotSpeed;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation);
+          ctx.fillStyle = p.color;
+          ctx.strokeStyle = '#111111';
+          ctx.lineWidth = 1;
+
+          ctx.beginPath();
+          if (p.shape === 'circle') {
+            ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+          } else if (p.shape === 'square') {
+            ctx.rect(-p.size/2, -p.size/2, p.size, p.size);
+          } else {
+            ctx.moveTo(0, -p.size/2);
+            ctx.lineTo(p.size/2, p.size/2);
+            ctx.lineTo(-p.size/2, p.size/2);
+            ctx.closePath();
+          }
+          ctx.fill(); ctx.stroke(); ctx.restore();
+
+          if (p.y > canvas.height + 20) particles.splice(idx, 1);
+        });
+
+        if (particles.length > 0) {
+          animId = requestAnimationFrame(loop);
+        } else {
+          canvas.style.display = 'none';
+        }
+      }
+      loop();
+    }
+
+    document.getElementById('uploadTriggerBtn').onclick = () => {
+      audio.playSlide();
+      document.getElementById('picUploader').click();
+    };
+
+    document.getElementById('picUploader').onchange = (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            uploadedImageElement = img;
+            selectedCharId = 'custom-upload';
+            resetPuzzle();
+          };
+          img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    };
+
+    document.getElementById('shuffleBtn').onclick = () => {
+      audio.playSlide();
+      resetPuzzle();
+    };
+
+    document.getElementById('hintBtn').onclick = () => {
+      if (isSolved) return;
+      audio.playSlide();
+
+      let nextMoveIndex = findNextHintMove();
+      if (nextMoveIndex !== -1) {
+        hintIdx = nextMoveIndex;
+        renderBoardHTML(); 
+      } else {
+        alert("The next puzzle sequence is highly intricate! Make a few sliding moves yourself to simplify the solution path. 🧠");
+      }
+    };
+
+    document.getElementById('solveBtn').onclick = () => {
+      audio.playVictory();
+      instantQuickSolve();
+    };
+
+    document.getElementById('homeBtn').onclick = () => {
+      audio.playSlide();
+      resetPuzzle();
+    };
+
+    document.getElementById('resetOptionBtn').onclick = () => {
+      audio.playSlide();
+      resetPuzzle();
+    };
+
+    document.getElementById('winResetBtn').onclick = () => {
+      audio.playSlide();
+      document.getElementById('victory-modal').style.display = 'none';
+      resetPuzzle();
+    };
+
+    document.getElementById('toggleAudioBtn').onclick = () => {
+      isMuted = !isMuted;
+      audio.setMuted(isMuted);
+      const btn = document.getElementById('toggleAudioBtn');
+      if (isMuted) {
+        btn.innerHTML = `<i data-lucide="volume-x" class="w-3.5 h-3.5 text-stone-500"></i><span>Silent</span>`;
+        btn.className = 'p-1 border-2 border-stone-250 bg-stone-100/60 rounded-lg flex flex-col items-center justify-center gap-0.5 shadow-sm text-stone-500';
+      } else {
+        btn.innerHTML = `<i data-lucide="volume-2" class="w-3.5 h-3.5 text-amber-700"></i><span>Sound On</span>`;
+        btn.className = 'p-1 border-2 border-amber-850 bg-white rounded-lg flex flex-col items-center justify-center gap-0.5 shadow-sm font-bold text-amber-950';
+        audio.playSlide();
+      }
+      lucide.createIcons();
+    };
+
+    document.getElementById('toggleNumbersBtn').onclick = () => {
+      showNumbers = !showNumbers;
+      audio.playSlide();
+      const btn = document.getElementById('toggleNumbersBtn');
+      if (showNumbers) {
+        btn.className = 'p-1 border-2 border-amber-850 bg-white rounded-lg flex flex-col items-center justify-center gap-0.5 shadow-sm font-bold text-amber-950';
+      } else {
+        btn.className = 'p-1 border-2 border-stone-250 bg-stone-100/60 rounded-lg flex flex-col items-center justify-center gap-0.5 shadow-sm text-stone-500';
+      }
+      renderBoardHTML();
+    };
+
+    document.getElementById('toggleGuidesBtn').onclick = () => {
+      showGuides = !showGuides;
+      audio.playSlide();
+      const btn = document.getElementById('toggleGuidesBtn');
+      if (showGuides) {
+        btn.innerHTML = `<i data-lucide="eye" class="w-3.5 h-3.5 text-amber-700"></i><span>Guides On</span>`;
+        btn.className = 'p-1 border-2 border-amber-850 bg-white rounded-lg flex flex-col items-center justify-center gap-0.5 shadow-sm font-bold text-amber-950';
+      } else {
+        btn.innerHTML = `<i data-lucide="eye-off" class="w-3.5 h-3.5 text-stone-500"></i><span>Guides Off</span>`;
+        btn.className = 'p-1 border-2 border-stone-250 bg-stone-100/60 rounded-lg flex flex-col items-center justify-center gap-0.5 shadow-sm text-stone-500';
+      }
+      lucide.createIcons();
+      renderBoardHTML();
+    };
+
+    document.getElementById('bgBeatBtn').onclick = () => {
+      audio.initCtx();
+      if (audio.isBeatPlaying) {
+        audio.stopBackgroundBeat();
+        document.getElementById('bgBeatLabel').innerText = 'Beat Off';
+        document.getElementById('bgBeatBtn').className = 'bg-white hover:bg-amber-50 text-stone-800 p-0.5 px-2 border border-stone-300 rounded font-bold flex items-center gap-1 shadow-xs active:scale-95 transition-all text-[9.5px]';
+      } else {
+        audio.startBackgroundMetronome();
+        document.getElementById('bgBeatLabel').innerText = 'Beat On';
+        document.getElementById('bgBeatBtn').className = 'bg-emerald-600 text-white p-0.5 px-2 border border-emerald-700 rounded font-bold flex items-center gap-1 shadow-xs active:scale-95 transition-all text-[9.5px]';
+      }
+    };
+
+    // Immersive hardware toggle click Fullscreen capability (Full-fidelity alignment)
+    let isFullscreenActive = false;
+
+    function updateFullscreenStyles(active) {
+      isFullscreenActive = active;
+      const parentBlock = document.getElementById('gulberg-phone');
+      const container = document.getElementById('game-screen-container');
+      const shadow = document.getElementById('phone-shadow');
+      const icon = document.getElementById('fs-icon');
+
+      if (active) {
+        parentBlock.classList.add('fullscreen-active');
+        container.classList.add('fullscreen-active');
+        if (shadow) shadow.style.display = 'none';
+        if (icon) icon.setAttribute('data-lucide', 'minimize-2');
+      } else {
+        parentBlock.classList.remove('fullscreen-active');
+        container.classList.remove('fullscreen-active');
+        if (shadow) shadow.style.display = 'block';
+        if (icon) icon.setAttribute('data-lucide', 'maximize-2');
+      }
+      lucide.createIcons();
+
+      // Give a small transition delay before reflow is measured
+      setTimeout(() => {
+        recreateReferenceImage();
+        renderBoardHTML();
+      }, 150);
+    }
+
+    function toggleFullscreenAction() {
+      const parentBlock = document.getElementById('gulberg-phone');
+      
+      if (!isFullscreenActive) {
+        parentBlock.requestFullscreen().then(() => {
+          // Native fullscreen state handled by document event listener
+        }).catch(() => {
+          // Fallback style theater fullscreen sizing if standard requestFullscreen is sandboxed
+          parentBlock.classList.add('fixed', 'inset-4', 'sm:inset-8', 'm-auto', 'z-50', 'shadow-[0_0_60px_rgba(0,0,0,0.85)]');
+          updateFullscreenStyles(true);
+        });
+      } else {
+        if (document.fullscreenElement) {
+          document.exitFullscreen();
+        } else {
+          // Manual fallback exit
+          parentBlock.classList.remove('fixed', 'inset-4', 'sm:inset-8', 'm-auto', 'z-50', 'shadow-[0_0_60px_rgba(0,0,0,0.85)]');
+          updateFullscreenStyles(false);
+        }
+      }
+    }
+
+    // Capture ESC or native fullscreen change events dynamically
+    document.addEventListener('fullscreenchange', () => {
+      const isNative = !!document.fullscreenElement;
+      updateFullscreenStyles(isNative);
+    });
+
+    document.getElementById('fullScreenToggleBtn').onclick = toggleFullscreenAction;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedName = localStorage.getItem('gulberg_player_name');
+      if (savedName) document.getElementById('playerName').value = savedName;
+
+      document.getElementById('playerName').onchange = (e) => {
+        localStorage.setItem('gulberg_player_name', e.target.value);
+      };
+
+      // Draggable accessories initialization (with mouse and touch events)
+      draggableIds.forEach(id => {
+        const el = document.getElementById(id);
+        let isDown = false;
+        let offset = [0, 0];
+
+        const onDown = (clientX, clientY) => {
+          isDown = true;
+          audio.playSlide();
+          offset = [el.offsetLeft - clientX, el.offsetTop - clientY];
+        };
+
+        const onMove = (clientX, clientY) => {
+          if (isDown) {
+            el.style.left = (clientX + offset[0]) + 'px';
+            el.style.top = (clientY + offset[1]) + 'px';
+            el.style.bottom = 'auto';
+            el.style.right = 'auto';
+            el.style.position = 'absolute';
+          }
+        };
+
+        el.addEventListener('mousedown', (e) => onDown(e.clientX, e.clientY));
+        document.addEventListener('mouseup', () => { isDown = false; });
+        document.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
+
+        el.addEventListener('touchstart', (e) => onDown(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+        document.addEventListener('touchend', () => { isDown = false; });
+        document.addEventListener('touchmove', (e) => onMove(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+      });
+
+      // Keep canvas artwork and grid tiles sharp on window size changes
+      window.addEventListener('resize', () => {
+        recreateReferenceImage();
+        renderBoardHTML();
+      });
+
+      // Default casing style
+      setSkin('stickers');
+      resetPuzzle();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
